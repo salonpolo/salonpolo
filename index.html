@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Salon Polo & Barbershop — Premium haircuts, color, styling, and barbering in Annapolis, Maryland.">
+  <title>Salon Polo & Barbershop — Annapolis, MD</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black: #0a0a0a;
+      --black-mid: #0d0d0d;
+      --black-light: #111111;
+      --black-border: rgba(255,255,255,0.08);
+      --cream: #e8e4df;
+      --cream-dim: rgba(232,228,223,0.55);
+      --cream-mute: rgba(232,228,223,0.3);
+      --cream-faint: rgba(232,228,223,0.12);
+      --font-display: 'Cormorant Garamond', Georgia, serif;
+      --font-body: 'DM Sans', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--black);
+      color: var(--cream);
+      font-family: var(--font-body);
+      font-size: 15px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── SCROLLBAR ── */
+    ::-webkit-scrollbar { width: 3px; }
+    ::-webkit-scrollbar-track { background: var(--black); }
+    ::-webkit-scrollbar-thumb { background: rgba(232,228,223,0.15); }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 0 48px; height: 64px;
+      background: rgba(10,10,10,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 0.5px solid var(--black-border);
+      transition: background 0.3s;
+    }
+
+    .nav-logo {
+      font-family: var(--font-body);
+      font-size: 12px; font-weight: 500;
+      letter-spacing: 0.22em; text-transform: uppercase;
+      color: var(--cream); text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex; gap: 36px; align-items: center;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--cream-mute); text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--cream); }
+
+    .nav-book {
+      background: var(--cream); color: var(--black) !important;
+      padding: 9px 20px; font-size: 11px !important;
+      letter-spacing: 0.12em !important; font-weight: 500 !important;
+      border-radius: 1px; transition: background 0.2s !important;
+    }
+
+    .nav-book:hover { background: #d0ccc7 !important; color: var(--black) !important; }
+
+    /* ── HAMBURGER (mobile) ── */
+    .nav-toggle {
+      display: none; flex-direction: column; gap: 5px;
+      cursor: pointer; background: none; border: none; padding: 4px;
+    }
+    .nav-toggle span {
+      display: block; width: 22px; height: 0.5px;
+      background: var(--cream); transition: all 0.3s;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex; align-items: flex-end;
+      position: relative; overflow: hidden;
+      padding: 0 48px 80px;
+    }
+
+    .hero-bg {
+      position: absolute; inset: 0;
+      background-image: url('https://images.squarespace-cdn.com/content/v1/67da4a56ba50f62df90b3b5f/c4578b02-bc00-4904-af5b-85194231e6e4/salonpolofloor.JPG');
+      background-size: cover; background-position: center;
+      filter: brightness(0.35) contrast(1.1);
+      transform: scale(1.03);
+      transition: transform 8s ease;
+    }
+
+    .hero:hover .hero-bg { transform: scale(1.06); }
+
+    .hero-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(
+        to top,
+        rgba(10,10,10,0.95) 0%,
+        rgba(10,10,10,0.3) 50%,
+        rgba(10,10,10,0.1) 100%
+      );
+    }
+
+    .hero-content {
+      position: relative; z-index: 2;
+      max-width: 680px;
+    }
+
+    .hero-eyebrow {
+      font-size: 10px; letter-spacing: 0.28em; text-transform: uppercase;
+      color: var(--cream-mute); margin-bottom: 20px;
+      display: flex; align-items: center; gap: 12px;
+    }
+
+    .hero-eyebrow::before {
+      content: ''; display: block;
+      width: 32px; height: 0.5px;
+      background: var(--cream-mute);
+    }
+
+    .hero-h1 {
+      font-family: var(--font-display);
+      font-size: clamp(52px, 7vw, 88px);
+      font-weight: 400; line-height: 1.0;
+      letter-spacing: -0.01em;
+      color: var(--cream); margin-bottom: 24px;
+    }
+
+    .hero-h1 em {
+      font-style: italic;
+      color: rgba(232,228,223,0.4);
+    }
+
+    .hero-sub {
+      font-size: 14px; color: var(--cream-dim);
+      line-height: 1.8; margin-bottom: 40px; max-width: 420px;
+    }
+
+    .hero-cta-row {
+      display: flex; align-items: center; gap: 28px; flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      background: var(--cream); color: var(--black);
+      padding: 14px 36px; font-size: 11px;
+      letter-spacing: 0.14em; text-transform: uppercase;
+      font-weight: 500; text-decoration: none;
+      border-radius: 1px; border: none; cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+      font-family: var(--font-body);
+    }
+
+    .btn-primary:hover { background: #d0ccc7; transform: translateY(-1px); }
+
+    .btn-secondary {
+      display: inline-block;
+      background: transparent; color: var(--cream-dim);
+      padding: 13px 28px; font-size: 11px;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      font-weight: 400; text-decoration: none;
+      border: 0.5px solid rgba(232,228,223,0.2);
+      border-radius: 1px; cursor: pointer;
+      transition: border-color 0.2s, color 0.2s;
+      font-family: var(--font-body);
+    }
+
+    .btn-secondary:hover {
+      border-color: rgba(232,228,223,0.5);
+      color: var(--cream);
+    }
+
+    .hero-phone {
+      font-size: 12px; color: var(--cream-mute);
+      letter-spacing: 0.06em;
+    }
+
+    /* ── STRIP ── */
+    .strip {
+      display: flex; justify-content: center;
+      border-top: 0.5px solid var(--black-border);
+      border-bottom: 0.5px solid var(--black-border);
+      background: var(--black-mid);
+      overflow-x: auto; white-space: nowrap;
+    }
+
+    .strip-item {
+      font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--cream-mute); padding: 18px 36px;
+      border-right: 0.5px solid var(--black-border);
+      flex-shrink: 0;
+    }
+
+    .strip-item:last-child { border-right: none; }
+
+    /* ── SECTIONS ── */
+    section { padding: 96px 48px; }
+    section.alt { background: var(--black-mid); }
+
+    .section-meta {
+      display: flex; align-items: center; gap: 14px; margin-bottom: 16px;
+    }
+
+    .section-line {
+      width: 28px; height: 0.5px;
+      background: var(--cream-mute);
+    }
+
+    .section-label {
+      font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase;
+      color: var(--cream-mute);
+    }
+
+    .section-h2 {
+      font-family: var(--font-display);
+      font-size: clamp(32px, 4vw, 48px);
+      font-weight: 400; color: var(--cream);
+      line-height: 1.1; margin-bottom: 56px;
+      letter-spacing: -0.01em;
+    }
+
+    /* ── SERVICES GRID ── */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      background: var(--black-border);
+      border: 0.5px solid var(--black-border);
+    }
+
+    .service-card {
+      background: var(--black-mid);
+      padding: 40px 32px;
+      transition: background 0.2s;
+    }
+
+    .service-card:hover { background: var(--black-light); }
+
+    .service-number {
+      font-family: var(--font-display);
+      font-size: 11px; color: var(--cream-faint);
+      letter-spacing: 0.1em; margin-bottom: 24px;
+    }
+
+    .service-title {
+      font-size: 11px; font-weight: 500;
+      letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--cream); margin-bottom: 16px;
+    }
+
+    .service-list {
+      font-size: 13px; color: var(--cream-mute);
+      line-height: 2.0;
+    }
+
+    /* ── SPLIT SECTION ── */
+    .split {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 0; padding: 0 !important;
+    }
+
+    .split-img {
+      min-height: 520px;
+      background-image: url('https://images.squarespace-cdn.com/content/v1/67da4a56ba50f62df90b3b5f/92580791-922c-4284-913a-d6c83f5445c3/20250313_120224.jpg');
+      background-size: cover; background-position: center;
+      filter: brightness(0.7);
+      border-right: 0.5px solid var(--black-border);
+    }
+
+    .split-text {
+      padding: 80px 64px;
+      display: flex; flex-direction: column; justify-content: center;
+      background: var(--black-mid);
+    }
+
+    .split-text h3 {
+      font-family: var(--font-display);
+      font-size: clamp(28px, 3vw, 40px);
+      font-weight: 400; color: var(--cream);
+      line-height: 1.2; margin-bottom: 24px;
+      letter-spacing: -0.01em;
+    }
+
+    .split-text p {
+      font-size: 14px; color: var(--cream-dim);
+      line-height: 1.85; margin-bottom: 36px;
+      max-width: 380px;
+    }
+
+    /* ── GALLERY ── */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-template-rows: auto auto;
+      gap: 2px;
+    }
+
+    .gallery-cell {
+      overflow: hidden; background: var(--black-light);
+      aspect-ratio: 1;
+    }
+
+    .gallery-cell.tall {
+      grid-row: span 2;
+      aspect-ratio: unset;
+    }
+
+    .gallery-cell img {
+      width: 100%; height: 100%; object-fit: cover;
+      filter: brightness(0.8) contrast(1.05);
+      transition: transform 0.6s ease, filter 0.4s ease;
+      display: block;
+    }
+
+    .gallery-cell:hover img {
+      transform: scale(1.04);
+      filter: brightness(0.9) contrast(1.05);
+    }
+
+    .gallery-footer {
+      padding: 32px 48px;
+      border-top: 0.5px solid var(--black-border);
+      background: var(--black-mid);
+    }
+
+    /* ── BOOKING BAND ── */
+    .booking-band {
+      text-align: center;
+      padding: 96px 48px !important;
+      border-top: 0.5px solid var(--black-border);
+      border-bottom: 0.5px solid var(--black-border);
+    }
+
+    .booking-band h2 {
+      font-family: var(--font-display);
+      font-size: clamp(36px, 5vw, 60px);
+      font-weight: 400; color: var(--cream);
+      margin-bottom: 12px; letter-spacing: -0.01em;
+    }
+
+    .booking-band p {
+      font-size: 13px; color: var(--cream-mute);
+      letter-spacing: 0.06em; margin-bottom: 40px;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #050505;
+      border-top: 0.5px solid var(--black-border);
+      padding: 64px 48px 0;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 48px; padding-bottom: 48px;
+      border-bottom: 0.5px solid var(--black-border);
+    }
+
+    .footer-logo {
+      font-size: 12px; font-weight: 500;
+      letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--cream); margin-bottom: 14px;
+    }
+
+    .footer-tagline {
+      font-size: 13px; color: var(--cream-mute);
+      line-height: 1.7; max-width: 220px;
+    }
+
+    .footer-col-label {
+      font-size: 9px; letter-spacing: 0.22em; text-transform: uppercase;
+      color: rgba(232,228,223,0.2); margin-bottom: 14px;
+    }
+
+    .footer-col-val {
+      font-size: 13px; color: var(--cream-mute);
+      line-height: 2.0;
+    }
+
+    .footer-col-val a {
+      color: var(--cream-mute); text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .footer-col-val a:hover { color: var(--cream); }
+
+    .footer-bottom {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 20px 0;
+      font-size: 11px; color: rgba(232,228,223,0.18);
+      letter-spacing: 0.04em;
+    }
+
+    .footer-bottom a {
+      color: rgba(232,228,223,0.18); text-decoration: none;
+    }
+
+    .footer-bottom a:hover { color: var(--cream-mute); }
+
+    /* ── MOBILE ── */
+    @media (max-width: 768px) {
+      nav { padding: 0 24px; }
+      .nav-links { display: none; }
+      .nav-toggle { display: flex; }
+
+      .nav-links.open {
+        display: flex; flex-direction: column;
+        position: fixed; inset: 64px 0 0 0;
+        background: var(--black);
+        padding: 48px 24px; gap: 28px;
+        border-top: 0.5px solid var(--black-border);
+      }
+
+      .nav-links.open a {
+        font-size: 13px; letter-spacing: 0.12em;
+      }
+
+      .hero { padding: 0 24px 64px; }
+      .hero-h1 { font-size: 42px; }
+
+      section { padding: 64px 24px; }
+
+      .services-grid { grid-template-columns: 1fr 1fr; }
+
+      .split { grid-template-columns: 1fr; }
+      .split-img { min-height: 280px; border-right: none; border-bottom: 0.5px solid var(--black-border); }
+      .split-text { padding: 48px 24px; }
+
+      .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+      .gallery-cell.tall { grid-row: span 1; aspect-ratio: 1; }
+
+      .strip { justify-content: flex-start; }
+
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
+
+      .booking-band { padding: 64px 24px !important; }
+      .gallery-footer { padding: 24px; }
+    }
+
+    @media (max-width: 480px) {
+      .services-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .hero-cta-row { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav id="nav">
+    <a href="/" class="nav-logo">Salon Polo</a>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#about">Our Team</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="https://www.google.com/maps/place/Salon+Polo+%26+Barbershop" target="_blank">Reviews</a></li>
+      <li><a href="https://login.meevo.com/salonpolo/ob?locationId=502550" class="nav-book">Book Now</a></li>
+    </ul>
+    <button class="nav-toggle" id="nav-toggle" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg" id="hero-bg"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <div class="hero-eyebrow">Annapolis, Maryland &nbsp;·&nbsp; Est. 2019</div>
+      <h1 class="hero-h1">Where precision<br>meets <em>style.</em></h1>
+      <p class="hero-sub">A modern hair salon and barbershop for those who take their look seriously. Premium cuts, color, and barbering — done right.</p>
+      <div class="hero-cta-row">
+        <a href="https://login.meevo.com/salonpolo/ob?locationId=502550" class="btn-primary">Book an Appointment</a>
+        <span class="hero-phone">(443) 949-9786</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- STRIP -->
+  <div class="strip">
+    <span class="strip-item">Haircuts & Styling</span>
+    <span class="strip-item">Color & Blonding</span>
+    <span class="strip-item">Fades & Barbering</span>
+    <span class="strip-item">Beard Grooming</span>
+    <span class="strip-item">Curly Hair</span>
+    <span class="strip-item">Kevin Murphy</span>
+  </div>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <div class="section-meta">
+      <div class="section-line"></div>
+      <span class="section-label">What we do</span>
+    </div>
+    <h2 class="section-h2">Services</h2>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-number">01</div>
+        <div class="service-title">Haircuts & Styling</div>
+        <div class="service-list">
+          Men's haircuts<br>
+          Women's cuts & styling<br>
+          Skin & razor fades<br>
+          Clipper fades<br>
+          Kids haircuts
+        </div>
+      </div>
+      <div class="service-card">
+        <div class="service-number">02</div>
+        <div class="service-title">Color & Blonding</div>
+        <div class="service-list">
+          Balayage<br>
+          Highlights & lowlights<br>
+          Grey blending<br>
+          Root touch-ups<br>
+          Toner & gloss refresh
+        </div>
+      </div>
+      <div class="service-card">
+        <div class="service-number">03</div>
+        <div class="service-title">Barbering</div>
+        <div class="service-list">
+          Beard sculpting<br>
+          Hot towel shave<br>
+          Shape-ups & line-ups<br>
+          Haircut + beard combo<br>
+          Beard trim
+        </div>
+      </div>
+      <div class="service-card">
+        <div class="service-number">04</div>
+        <div class="service-title">Specialty</div>
+        <div class="service-list">
+          Curly hair cuts<br>
+          Curl definition<br>
+          Smoothing treatments<br>
+          Bridal styling<br>
+          Conditioning treatments
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT / SPLIT -->
+  <section class="split" id="about">
+    <div class="split-img"></div>
+    <div class="split-text">
+      <div class="section-meta" style="margin-bottom:20px">
+        <div class="section-line"></div>
+        <span class="section-label">About us</span>
+      </div>
+      <h3>Technique you can trust.<br>An experience you'll remember.</h3>
+      <p>At Salon Polo, we combine precision cutting, advanced color, and skilled barbering with Kevin Murphy professional products. Every client gets our full attention — no rushing, no shortcuts. Just exceptional results.</p>
+      <a href="https://www.salonpolo.com/ourteam" class="btn-secondary">Meet the Team</a>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section id="gallery" style="padding:0">
+    <div style="padding: 80px 48px 40px 48px; background: var(--black-mid);">
+      <div class="section-meta">
+        <div class="section-line"></div>
+        <span class="section-label">Our work</span>
+      </div>
+      <h2 class="section-h2" style="margin-bottom:0">The portfolio</h2>
+    </div>
+    <div class="gallery-grid" style="background: var(--black-mid); padding: 0 48px 0; gap:2px;">
+      <div class="gallery-cell tall">
+        <img src="https://images.squarespace-cdn.com/content/v1/67da4a56ba50f62df90b3b5f/bee4f927-4b2f-4e95-bce4-abc95f2e8c35/Screenshot_20241001_223258_Instagram~2.jpg" alt="Salon Polo work" loading="lazy">
+      </div>
+      <div class="gallery-cell">
+        <img src="https://images.squarespace-cdn.com/content/v1/67da4a56ba50f62df90b3b5f/3b847289-d9c6-46a3-91ca-54015ec712e1/IMG_0500.jpg" alt="Salon Polo work" loading="lazy">
+      </div>
+      <div class="gallery-cell">
+        <img src="https://images.squarespace-cdn.com/content/v1/67da4a56ba50f62df90b3b5f/1743184266317-KMQFHV6RXKEKBE3GUFO0/IMG_0600.jpg" alt="Salon Polo work" loading="lazy">
+      </div>
+      <div class="gallery-cell">
+        <img src="https://images.squarespace-cdn.com/content/v1/67da4a56ba50f62df90b3b5f/e029b086-d5aa-41dc-b29f-fea368b30331/IMG_0516.jpg" alt="Salon Polo work" loading="lazy">
+      </div>
+      <div class="gallery-cell">
+        <img src="https://images.squarespace-cdn.com/content/v1/67da4a56ba50f62df90b3b5f/60dbf32b-634c-4c7a-a347-e298e3dc9735/IMG_0008.jpg" alt="Salon Polo work" loading="lazy">
+      </div>
+      <div class="gallery-cell">
+        <img src="https://images.squarespace-cdn.com/content/v1/67da4a56ba50f62df90b3b5f/752e976d-90cf-4fb1-8b5a-04cc041d4894/IMG_4086_Original.jpg" alt="Salon Polo work" loading="lazy">
+      </div>
+      <div class="gallery-cell">
+        <img src="https://images.squarespace-cdn.com/content/v1/67da4a56ba50f62df90b3b5f/6316fb71-0004-4269-8556-02a711fd6da5/98A8BC16-3CC2-41A5-98F2-6ABC1955281D.jpg" alt="Salon Polo work" loading="lazy">
+      </div>
+    </div>
+    <div class="gallery-footer">
+      <a href="https://www.instagram.com/salonpolo/" target="_blank" class="btn-secondary">Follow on Instagram</a>
+    </div>
+  </section>
+
+  <!-- BOOKING BAND -->
+  <section class="booking-band">
+    <h2>Ready for your best look?</h2>
+    <p>626 Admiral Drive, Suite E &nbsp;·&nbsp; Annapolis, MD &nbsp;·&nbsp; Tue–Fri 10am–7pm &nbsp;·&nbsp; Sat 9am–2pm</p>
+    <a href="https://login.meevo.com/salonpolo/ob?locationId=502550" class="btn-primary">Book Your Appointment</a>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo">Salon Polo & Barbershop</div>
+        <div class="footer-tagline">A modern hair salon and barbershop in the heart of Annapolis, Maryland.</div>
+      </div>
+      <div>
+        <div class="footer-col-label">Location</div>
+        <div class="footer-col-val">
+          626 Admiral Drive<br>Suite E<br>Annapolis, MD 21401
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-label">Hours</div>
+        <div class="footer-col-val">
+          Tue – Fri &nbsp; 10am – 7pm<br>
+          Saturday &nbsp; 9am – 2pm<br>
+          Sun – Mon &nbsp; Closed
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-label">Contact</div>
+        <div class="footer-col-val">
+          <a href="tel:4439499786">(443) 949-9786</a><br>
+          <a href="mailto:contact@salonpolo.com">contact@salonpolo.com</a><br><br>
+          <a href="https://www.instagram.com/salonpolo/" target="_blank">Instagram</a> &nbsp;·&nbsp;
+          <a href="https://www.facebook.com/thesalonpolo/" target="_blank">Facebook</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Salon Polo & Barbershop. All rights reserved.</span>
+      <a href="https://www.salonpolo.com/privacyterms">Privacy & Terms</a>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile nav toggle
+    const toggle = document.getElementById('nav-toggle');
+    const links = document.getElementById('nav-links');
+    toggle.addEventListener('click', () => {
+      links.classList.toggle('open');
+    });
+
+    // Close nav on link click
+    links.querySelectorAll('a').forEach(a => {
+      a.addEventListener('click', () => links.classList.remove('open'));
+    });
+
+    // Nav background on scroll
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => {
+      nav.style.background = window.scrollY > 40
+        ? 'rgba(10,10,10,0.98)'
+        : 'rgba(10,10,10,0.92)';
+    });
+  </script>
+
+</body>
+</html>
